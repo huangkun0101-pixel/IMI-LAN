@@ -97,10 +97,12 @@ async function recFetch(support, path, options = {}) {
   });
   if (!res.ok) {
     let msg = '';
+    let gatewayError = false;
     try {
       const text = await res.text();
       try {
         const data = JSON.parse(text);
+        gatewayError = typeof data?.error === 'string' && !!data.error.trim();
         msg = data?.error || text;
       } catch {
         msg = text;
@@ -108,28 +110,32 @@ async function recFetch(support, path, options = {}) {
     } catch { /* noop */ }
     const err = new Error(msg || `HTTP ${res.status}`);
     err.status = res.status;
+    err.gatewayError = gatewayError;
     throw err;
   }
   return res;
 }
 
-export async function fetchRecordingStatus(support) {
-  const res = await recFetch(support, '/recording/status');
+export async function fetchRecordingStatus(support, signal) {
+  const res = await recFetch(support, '/recording/status', { signal });
   return res.json();
 }
 
-export async function fetchRecordingSettings(support) {
-  const res = await recFetch(support, '/recording/settings');
+export async function fetchRecordingSettings(support, signal) {
+  const res = await recFetch(support, '/recording/settings', { signal });
   return res.json();
 }
 
 export async function saveRecordingSettings(support, patch) {
   const res = await recFetch(support, '/recording/settings', {
+    signal: AbortSignal.timeout(15000),
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(patch),
   });
-  return res.json();
+  const result = await res.json();
+  if (res.status !== 200 || result?.ok !== true) throw new Error('设置响应无效');
+  return result;
 }
 
 export async function fetchRecordingFiles(support, camera) {

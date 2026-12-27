@@ -67,3 +67,24 @@
 
 body.is-tv .rec-dir-btn, body.is-tv .rec-chips button, body.is-tv .rec-file-row { min-height: 48px; }
 body.is-tv .rec-download { min-height: 44px; }
+
+.rec-cameras, .rec-plan, .rec-period { display: grid; gap: 8px; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.rec-camera { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); }
+.rec-camera summary { display: flex; gap: 8px; align-items: center; cursor: pointer; padding: 12px; font-size: 12px; }
+.rec-camera summary::-webkit-details-marker { display: none; }
+.rec-camera summary::after { content: ''; width: 7px; height: 7px; border: solid var(--muted); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); margin: 0 3px 3px; }
+.rec-camera[open] summary::after { transform: rotate(225deg); margin-bottom: -3px; }
+.rec-camera .rec-cam-info { flex: 1; }
+.rec-body { padding: 0 12px 12px; border-top: 1px solid var(--border); }
+.rec-body .settings-row { padding: 8px 0; font-size: 12px; }
+.rec-plan { margin: 4px 0 0; border: 0; padding: 0; }
+.rec-plan .seg { width: 100%; display: flex; }
+.rec-plan .seg button { flex: 1; min-height: 32px; }
+.rec-period { padding: 10px; background: var(--surface-2); border-radius: 8px; }
+.rec-week, .rec-clock { display: grid; gap: 4px; align-items: center; font-size: 12px; }
+.rec-week { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.rec-clock { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) 26px; }
+.rec-clock input, .rec-week button { min-width: 0; width: 100%; min-height: 34px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--foreground); text-align: center; padding: 0; }
+.rec-clock button { font-size: 18px; color: var(--muted); height: 32px; }
+.rec-week button[aria-pressed=true] { background: var(--accent-soft); color: var(--accent-soft-fg); border-color: var(--accent); }
+.rec-plan .settings-actions { justify-content: end; }
